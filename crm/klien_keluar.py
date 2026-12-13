@@ -64,7 +64,7 @@ def _ambil_token(cfg, mitra, paksa_baru=False):
     if simpan and not paksa_baru and time.time() < simpan[1]:
         return simpan[0]
     r = requests.post(m["base_url"].rstrip("/") + "/oauth/token", headers=HEADER_NGROK, timeout=_timeout(cfg),
-                      json={"client_id": cfg.get("client_id_sendiri", "crm"), "client_secret": m.get("client_secret")})
+                      json={"client_id": cfg.get("client_id_sendiri", "crm"), "client_secret": (m.get("client_secret") or "").strip()})
     if _offline(r):
         raise PermissionError(f"{NAMA_MITRA[mitra]} sedang offline (ngrok {_offline(r)})")
     if r.status_code != 200:
@@ -82,7 +82,7 @@ def _header(cfg, mitra, paksa_token_baru=False):
     h = dict(HEADER_NGROK)
     if mitra == "scm":
         m = _mitra_cfg(cfg, "scm")
-        token = m.get("api_token") or m.get("client_secret", "")
+        token = (m.get("api_token") or m.get("client_secret") or "").strip()  # spasi tersalin = header tidak sah
         h.update({"Authorization": f"Bearer {token}", "X-API-Key": token, "X-Client-System": "CRM"})
     else:
         h["Authorization"] = f"Bearer {_ambil_token(cfg, mitra, paksa_token_baru)}"
@@ -235,7 +235,7 @@ def unduh(conn, cfg, mitra, path):
     return r.content, None
 
 
-def cek_health(cfg, mitra, timeout=3):
+def cek_health(cfg, mitra, timeout=5):  # ngrok kadang butuh 2-3 detik di panggilan pertama
     """GET /v1/health tanpa token, tidak dicatat ke log (sama seperti HRM). Hasil: dict online/ms/pesan."""
     t0 = time.perf_counter()
     try:
