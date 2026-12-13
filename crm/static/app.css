@@ -1169,3 +1169,10 @@ tr[hidden] { display: none; }
 .sasaran li { display: flex; align-items: center; gap: 10px; }
 .sasaran li > span:first-child { font-weight: 500; }
 .sasaran li .lencana { margin-left: auto; }
+
+/* ---- logo not + wordmark ---- */
+.logo .logo-not { width: 74%; height: 74%; }
+.sisi-nama b, .merek b { font-family: "Fredoka", "Plus Jakarta Sans", sans-serif; font-weight: 600; letter-spacing: 0.01em; font-size: 1.6em; line-height: 1; }
+.merek .logo, .brisk .sisi-merek .logo { width: 40px; height: 40px; border-radius: 12px; }
+.merek .logo svg.logo-not, .brisk .sisi-merek .logo svg.logo-not { width: 74%; height: 74%; }
+.brisk .sisi-merek .sisi-nama b { font-size: 24px; }

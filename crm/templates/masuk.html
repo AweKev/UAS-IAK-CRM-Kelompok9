@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Masuk, CRM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="{{ url_for('static', filename='img/pemain-recorder.webp') }}" type="image/webp">
   <link href="{{ url_for('static', filename='app.css') }}" rel="stylesheet">
 </head>
@@ -20,7 +20,7 @@
     </figure>
     <section class="masuk-kiri" aria-labelledby="judul-masuk">
       <div class="merek">
-        <span class="logo"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+        <span class="logo">{% include "_logo.html" %}</span>
         <div><b>CRM</b></div>
       </div>
 

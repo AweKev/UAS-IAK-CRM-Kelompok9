@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block judul %}CRM{% endblock %}, CRM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="{{ url_for('static', filename='app.css') }}" rel="stylesheet">
 </head>
 <body>
@@ -47,7 +47,7 @@
 <div class="rangka brisk">
  <aside class="sisi" aria-label="Menu">
   <a class="sisi-merek" href="{{ url_for('web.ringkasan') }}" aria-label="CRM">
-    <span class="logo">{{ ikon('katalog') }}</span><span class="sisi-nama"><b>CRM</b></span>
+    <span class="logo">{% include "_logo.html" %}</span><span class="sisi-nama"><b>CRM</b></span>
   </a>
   <button class="sisi-tutup" type="button" id="sisi-tutup" aria-label="Ciutkan menu" aria-expanded="true" title="Ciutkan menu"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg></button>
   {% for grup, isi in menu %}
