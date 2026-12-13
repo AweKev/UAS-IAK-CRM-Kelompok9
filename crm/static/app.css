@@ -1176,3 +1176,41 @@ tr[hidden] { display: none; }
 .merek .logo, .brisk .sisi-merek .logo { width: 40px; height: 40px; border-radius: 12px; }
 .merek .logo svg.logo-not, .brisk .sisi-merek .logo svg.logo-not { width: 74%; height: 74%; }
 .brisk .sisi-merek .sisi-nama b { font-size: 24px; }
+
+/* ---- Sidebar hijau gelap datar, senada dengan panel halaman masuk ---- */
+.brisk .sisi { --s-teks: #d7e8dc; --s-redup: #8fb39c; --s-garis: rgb(215 232 220 / 0.1); --s-hover: rgb(215 232 220 / 0.07);
+  background: #12291c; border-right: 0; color: var(--s-teks); scrollbar-color: rgb(215 232 220 / 0.2) transparent; }
+.brisk .sisi-merek { color: #f3faf5; }
+.brisk .sisi-merek .logo { background: #a9d9b6; color: #12291c; }
+.brisk .sisi-tutup { color: var(--s-redup); }
+.brisk .sisi-tutup:hover { background: var(--s-hover); color: #fff; }
+.brisk .sisi-grup { border-bottom-color: var(--s-garis); }
+.brisk .sisi-grup a { color: var(--s-teks); }
+.brisk .sisi-grup a:hover { background: var(--s-hover); color: #fff; }
+/* tiap grup menu punya warna sendiri: sage, oker, biru batu */
+.brisk nav.sisi-grup:nth-of-type(1) { --g: #a9d9b6; --g-bg: #e5f2e7; --g-tx: #12291c; }
+.brisk nav.sisi-grup:nth-of-type(2) { --g: #e3bd7a; --g-bg: #f6ead2; --g-tx: #3a2a0c; }
+.brisk nav.sisi-grup:nth-of-type(3) { --g: #a9bcd6; --g-bg: #e4ebf4; --g-tx: #1a2638; }
+.brisk nav.sisi-grup .sisi-judul { color: var(--g); opacity: 0.85; }
+.brisk nav.sisi-grup a svg.ik, .brisk nav.sisi-grup a:hover svg.ik { color: var(--g); }
+.brisk nav.sisi-grup a[aria-current="page"] { background: var(--g-bg); color: var(--g-tx); }
+.brisk nav.sisi-grup a[aria-current="page"] svg.ik { color: var(--g-tx); }
+.brisk nav.sisi-grup a[aria-current="page"]::before { background: var(--g); }
+.brisk .sisi .hitung { background: #a9d9b6; color: #12291c; }
+.brisk .sisi .hitung.gagal { background: #f08a76; color: #2a0f09; }
+.brisk .sisi-koneksi { background: #1a3626; box-shadow: none; }
+.brisk .sisi-koneksi p, .brisk .sisi-koneksi a { color: var(--s-teks); }
+.brisk .sisi-koneksi small { color: var(--s-redup); }
+.brisk .sisi-koneksi a:hover { background: var(--s-hover); }
+.brisk .sisi .titik::before { background: #5d7a67; }
+.brisk .sisi .titik.ok::before { background: #a9d9b6; box-shadow: 0 0 0 3px rgb(169 217 182 / 0.18); }
+.brisk .sisi .titik.gagal::before { background: #f08a76; box-shadow: 0 0 0 3px rgb(240 138 118 / 0.18); }
+.brisk .sisi-aksi { color: var(--s-teks); }
+.brisk .sisi-aksi svg.ik, .brisk .sisi-akun .ik-btn { color: var(--s-redup); }
+.brisk .sisi-aksi:hover, .brisk .sisi-akun .ik-btn:hover { background: var(--s-hover); color: #fff; }
+.brisk .sisi-akun { border-top-color: var(--s-garis); }
+.brisk .sisi-akun b { color: #f3faf5; }
+.brisk .sisi-akun small { color: var(--s-redup); }
+.brisk .sisi-akun .avatar { background: #e3bd7a; color: #3a2a0c; }
+.sisi-nama b, .merek b, .brisk .sisi-merek .sisi-nama b { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-variation-settings: "SOFT" 100, "opsz" 72; letter-spacing: 0.02em; }
+.sisi-nama b, .merek b, .brisk .sisi-merek .sisi-nama b { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-variation-settings: normal; letter-spacing: -0.02em; }
